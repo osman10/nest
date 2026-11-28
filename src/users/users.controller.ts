@@ -17,13 +17,13 @@ export class UsersController {
 
 
     @Post() 
-    create(@Body() user:{}){
-        return user
+    create(@Body() user: { name: string, email: string, role: 'INTERN' | 'ENGINEER' | 'ADMIN' }){
+        return this.usersService.create(user)
     }
 
     @Patch(':id')
-    update(@Param('id') id:string, @Body() userUpdate: {}){
-        return {id, ...userUpdate}
+    update(@Param('id') id:string, @Body() updateUser: { name?: string, email?: string, role?: 'INTERN' | 'ENGINEER' | 'ADMIN' }){
+        return this.usersService.update(+id, updateUser)
     }
 
     @Delete(':id')
