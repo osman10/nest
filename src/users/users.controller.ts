@@ -7,8 +7,14 @@ export class UsersController {
 
     @Get()
     findAll(@Query('role') role? : 'INTERN'|'ENGINEER'|'ADMIN') {
-        return []
+        return this.usersService.findAll(role)
     }
+
+    @Get(':id')
+    findOne(@Param('id') id : string) {
+        return this.usersService.findOne(+id)
+    }
+
 
     @Post() 
     create(@Body() user:{}){
@@ -22,6 +28,6 @@ export class UsersController {
 
     @Delete(':id')
     delete(@Param('id') id:string){
-        return {id}
+        return this.usersService.delete(+id)
     }
 }
